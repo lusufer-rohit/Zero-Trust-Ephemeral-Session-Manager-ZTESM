@@ -1,0 +1,7 @@
+tunnel: d276deb0-4fcc-4de4-b743-5cb818c41700
+credentials-file: C:\Users\rohit\.cloudflared\d276deb0-4fcc-4de4-b743-5cb818c41700.json
+
+ingress:
+  - hostname: api.lusufer.eu.cc
+    service: http://localhost:3000
+  - service: http_status:404

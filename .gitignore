@@ -1,0 +1,30 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sensitive Keys & Credentials
+server/encryption_key.txt
+server/jwt_secret.txt
+server/*-*-*-*-*.json
+server/*.backup
+server/*.log
+
+# Databases
+server/database.sqlite
+*.db
+*.sqlite
+
+# Executables & Archives
+server/cloudflared.exe
+server/update.zip
+*.exe
+*.zip
+*.bak

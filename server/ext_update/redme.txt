@@ -1,0 +1,42 @@
+Bahut badhiya! Aapka extension ab Web Store ke liye puri tarah se ready hai. Chrome Web Store par publicly upload karne ka process bahut simple hai, lekin isme kuch specific steps hote hain jo dhyan se follow karne hain.
+
+Aapko ye steps exactly follow karne hain:
+
+📦 Step 1: Zip the Extension Folder
+Web Store par sirf ek .zip file upload hoti hai.
+
+Apne computer mein COOKIESEXTENSION folder kholiye.
+Wahan jo extension naam ka folder hai (jisme popup.js, manifest.json hai), uske andar jaaiye.
+extension folder ke andar ki sab files (manifest.json, popup.html, icons folder etc.) ko select karein (Ctrl+A).
+Right-click karein aur Compress to ZIP file (Windows 11) ya Send to > Compressed (zipped) folder par click karein.
+Is file ka naam 12HUB_Cookies.zip rakh lijiye. (Dhyan rahe, poora project zip nahi karna hai, sirf extension wali files zip karni hain).
+🌐 Step 2: Chrome Developer Dashboard par Login
+Apna Google Chrome kholiye aur Chrome Developer Dashboard par jaaiye.
+Apne Google Account se login karein.
+Note: Agar aap pehli baar extension daal rahe hain, toh Google aapse $5 (one-time fee) charge karega developer account banane ke liye. Agar already paid hai, toh skip kijiye.
+📤 Step 3: Upload the Zip File
+Dashboard mein top-right corner par "+ New Item" button hoga, uspe click karein.
+Apni 12HUB_Cookies.zip file yahan drag and drop karein.
+Upload hone par ye aapse Extension ki details pucha jayega.
+📝 Step 4: Store Listing Details Bharna (Very Important)
+Google ka review process thoda strict hota hai, isliye ye details theek se bharein:
+
+Description: Ek achha description likhein ki extension kya karta hai. (For example: "A remote cookie synchronizer built for fast and secure access across premium accounts.")
+Category: "Developer Tools" ya "Productivity" select karein.
+Language: English select karein.
+Graphics:
+Store Icon (128x128 pixels max) - Aap apna cookie-128.png use kar sakte hain.
+Screenshots (Minimum 1, generally 1280x800 resolution ki) - Apne extension ki UI ke 2-3 acche screenshot leke upload kar dein.
+🔐 Step 5: Privacy Practices (Isme mistake mat karna)
+Chrome aapse puchega ki aapne permissions kyu use ki hain (jo humne manifest.json mein daali hain, like cookies, tabs):
+
+Single Purpose: Yahan likhna "To manage and inject session cookies dynamically for user convenience."
+Permissions Justification:
+Cookies: "To read and write cookies for session synchronization."
+Storage: "To save user session tokens locally."
+Tabs/activeTab: "To read current website URL to recommend relevant cookies and apply them."
+Host Permissions (<all_urls>): "Extension needs to inject cookies on all domains supported by our API."
+Data Usage: Checkboxes aayenge usme specify karna ki aap "Authentication data" (passwords/tokens) store kar rahe hain via API par personal identifying information nahi bechte hain. (Privacy policy page link dena pad sakta hai agar ho sake toh ek simple Google Docs link bana dein).
+✅ Step 6: Submit for Review!
+Sab kuch complete hone ke baad top right mein Submit for Review pe click karein.
+Chrome ki team aapke extension ko check karegi. Naye accounts ke liye usually 2 se 4 din lagte hain approval aane mein.

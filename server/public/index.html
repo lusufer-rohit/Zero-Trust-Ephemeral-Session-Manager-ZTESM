@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Encrypted Session Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="glass-panel">
+            <div class="logo">
+                <i class="fas fa-cookie-bite"></i>
+                <h2>Encrypted Session Management Server</h2>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Admin Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn primary-btn">Login to Dashboard</button>
+                <div id="login-error" class="error-msg hidden"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard-screen" class="screen hidden">
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fas fa-cookie-bite"></i>
+                <h2>Session Manager</h2>
+            </div>
+            <nav>
+                <button class="nav-item active" data-view="overview"><i class="fas fa-home"></i> Overview</button>
+                <button class="nav-item" data-view="users"><i class="fas fa-users"></i> Users</button>
+                <button class="nav-item" data-view="services"><i class="fas fa-server"></i> Services</button>
+                <button class="nav-item" data-view="settings"><i class="fas fa-cog"></i> Settings</button>
+                <button class="nav-item" data-view="logs"><i class="fas fa-list-alt"></i> Logs</button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="current-username">Admin</span>
+                </div>
+                <button id="logout-btn" class="btn icon-btn"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <header class="topbar">
+                <h1 id="view-title">Overview</h1>
+                <div id="system-status" class="status-badge"><i class="fas fa-circle"></i> API Online</div>
+            </header>
+
+            <div id="views-container">
+                <div id="view-overview" class="view active">
+                    <div class="panel-header">
+                        <h2>System Overview</h2>
+                        <button id="panic-btn" class="btn" style="background: var(--danger); color: white;"><i class="fas fa-exclamation-triangle"></i> GLOBAL PANIC</button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <i class="fas fa-users text-blue"></i>
+                            <div class="stat-info">
+                                <h3>Total Users</h3>
+                                <p id="stat-users">-</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <i class="fas fa-server text-green"></i>
+                            <div class="stat-info">
+                                <h3>Total Services</h3>
+                                <p id="stat-services">-</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <i class="fas fa-crown text-gold"></i>
+                            <div class="stat-info">
+                                <h3>Premium System</h3>
+                                <p id="stat-premium">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-users" class="view hidden">
+                    <div class="panel-header">
+                        <h2>User Management</h2>
+                        <button id="add-user-btn" class="btn primary-btn"><i class="fas fa-plus"></i> Add User</button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Role</th>
+                                    <th>Premium</th>
+                                    <th>Binding</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="view-services" class="view hidden">
+                    <div class="panel-header">
+                        <h2>Service Packages</h2>
+                    </div>
+                    <div class="services-grid" id="services-grid"></div>
+                </div>
+
+                <div id="view-settings" class="view hidden">
+                    <div class="glass-panel settings-panel">
+                        <h2>Global Settings</h2>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Premium System</h3>
+                                <p>Enable or disable premium restrictions globally.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-premium">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Broadcast Message</h3>
+                                <p>Show a global announcement in the extension.</p>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:0.5rem; width:100%; max-width:400px;">
+                                <div class="input-with-btn" style="display:flex; gap:0.5rem; width:100%;">
+                                    <input type="text" id="broadcast-msg" placeholder="Enter message here..." style="flex:1;">
+                                    <button id="save-broadcast-btn" class="btn primary-btn">Save</button>
+                                </div>
+                                <div class="template-container" style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                                    <span class="broadcast-tmpl" data-text="📢 New Accounts Added! Refresh and check them out. 🔥" style="cursor:pointer; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.2); color:#38bdf8; font-size:0.65rem; padding:4px 8px; border-radius:4px; transition: all 0.2s;">📢 New Accounts</span>
+                                    <span class="broadcast-tmpl" data-text="🔄 Quick Server Maintenance under progress! Back in 10 mins." style="cursor:pointer; background:rgba(236,72,153,0.1); border:1px solid rgba(236,72,153,0.2); color:#ec4899; font-size:0.65rem; padding:4px 8px; border-radius:4px; transition: all 0.2s;">🔄 Maintenance</span>
+                                    <span class="broadcast-tmpl" data-text="👑 Premium plans are active! Contact Admin on WhatsApp to upgrade." style="cursor:pointer; background:rgba(234,179,8,0.1); border:1px solid rgba(234,179,8,0.2); color:#eab308; font-size:0.65rem; padding:4px 8px; border-radius:4px; transition: all 0.2s;">👑 Premium Promo</span>
+                                    <span class="broadcast-tmpl" data-text="🚨 Warning: Change your password immediately for safety." style="cursor:pointer; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); color:#ef4444; font-size:0.65rem; padding:4px 8px; border-radius:4px; transition: all 0.2s;">🚨 Warning</span>
+                                    <span class="broadcast-tmpl" data-text="⚡ Servers are fully restored! Enjoy uninterrupted streaming." style="cursor:pointer; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.2); color:#10b981; font-size:0.65rem; padding:4px 8px; border-radius:4px; transition: all 0.2s;">⚡ Restored</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Telegram Bot Token</h3>
+                                <p>Token from BotFather.</p>
+                            </div>
+                            <div class="input-with-btn">
+                                <input type="password" id="tg-bot-token" placeholder="123456:ABC-DEF...">
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Telegram Chat ID</h3>
+                                <p>Your personal or group chat ID.</p>
+                            </div>
+                            <div class="input-with-btn">
+                                <input type="text" id="tg-chat-id" placeholder="123456789">
+                                <button id="save-tg-btn" class="btn primary-btn">Save</button>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h3>Extension Version (OTA)</h3>
+                                <p>Manage extension version, changelog, and push OTA updates.</p>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:0.75rem; width:100%; max-width:400px;">
+                                <input type="text" id="ext-version" placeholder="Extension Version (e.g. 1.6.0)" style="background: rgba(15,23,42,0.5); border: 1px solid var(--panel-border); color: white; padding: 0.5rem 1rem; border-radius: 6px; outline: none;">
+                                <textarea id="ext-changelog" placeholder="Changelog (one feature per line)" style="background: rgba(15,23,42,0.5); border: 1px solid var(--panel-border); color: white; padding: 0.5rem 1rem; border-radius: 6px; outline: none; min-height: 80px; resize: vertical; font-family: inherit;"></textarea>
+                                <input type="text" id="ext-download-url" placeholder="Download URL (https://... or update.zip)" style="background: rgba(15,23,42,0.5); border: 1px solid var(--panel-border); color: white; padding: 0.5rem 1rem; border-radius: 6px; outline: none;">
+                                <div style="display:flex; gap:0.5rem;">
+                                    <button id="save-ota-btn" class="btn primary-btn" style="flex:1;">Save Settings</button>
+                                    <button id="push-update-btn" class="btn" style="flex:1; background:var(--accent); color:white;"><i class="fas fa-broadcast-tower"></i> Push Update</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-logs" class="view hidden">
+                    <div class="table-container glass-panel">
+                        <table id="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Service / Account</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <div id="user-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="user-modal-title">Add/Edit User</h3>
+                <button class="close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="user-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="mu-username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="text" id="mu-password" placeholder="(Leave blank to keep same)">
+                </div>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="mu-is-admin"> Admin Role</label>
+                </div>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="mu-is-premium"> Premium User</label>
+                </div>
+                <div class="input-group" id="mu-expiry-group" style="display:none;">
+                    <label>Premium Expiry (Days from now)</label>
+                    <input type="number" id="mu-expiry-days" value="30">
+                </div>
+                <button type="submit" class="btn primary-btn full-width mt-4">Save User</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Manage Accounts Modal -->
+    <div id="accounts-modal" class="modal hidden">
+        <div class="modal-content glass-panel" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 id="accounts-modal-title">Manage Accounts</h3>
+                <button class="close-modal accounts-close"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="table-container mb-4" style="max-height: 250px; overflow-y: auto;">
+                <table id="accounts-table">
+                    <thead>
+                        <tr>
+                            <th>Account Name</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="panel-header" style="margin-top: 2rem; margin-bottom: 1rem;">
+                <h4 id="ac-form-title">Add/Edit Account</h4>
+            </div>
+            <form id="account-form">
+                <input type="hidden" id="ac-group-name">
+                <div class="input-group">
+                    <label>Account Name</label>
+                    <input type="text" id="ac-name" placeholder="e.g. Account 1" required>
+                </div>
+                <div class="input-group">
+                    <label>Cookies Payload</label>
+                    <textarea id="ac-cookies" placeholder='Pasted cookies here (JSON, Netscape, or Raw String)' required style="background: rgba(15,23,42,0.5); border: 1px solid var(--panel-border); color: white; padding: 0.5rem 1rem; border-radius: 6px; outline: none; min-height: 120px; resize: vertical; font-family: inherit; width: 100%; box-sizing: border-box;"></textarea>
+                </div>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="ac-is-premium"> Premium (Paid) Account</label>
+                </div>
+                <button type="submit" class="btn primary-btn full-width mt-4">Save Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js?v=1.6.2"></script>
+</body>
+</html>
